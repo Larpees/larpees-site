@@ -11,7 +11,7 @@ export function ToolIcon({ slug, name }: ToolIconProps) {
         role="img"
         aria-label={`${name} icon`}
       >
-        <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="192" height="192" fill="#edeeee" />
           <path
             d="M34 76 75 62 117 78 158 64 V139 L117 153 75 137 34 151 Z"
@@ -54,7 +54,7 @@ export function ToolIcon({ slug, name }: ToolIconProps) {
         role="img"
         aria-label={`${name} icon`}
       >
-        <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="192" height="192" fill="#f5f0e6" />
           <g className="buk-book">
             <path
@@ -89,7 +89,7 @@ export function ToolIcon({ slug, name }: ToolIconProps) {
 
   return (
     <span className="icon-tile tile-row" role="img" aria-label={`${name} icon`}>
-      <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 192 192" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="192" height="192" fill="#18181f" />
         <text
           x="96"

@@ -6,13 +6,16 @@ Keep pull requests small, focused, and easy to review. Describe which student or
 
 Install [Bun](https://bun.com/docs/installation).
 
-During the Phase 1 HTML prototype stage, open `mockups/larpees-cap-black.html`, `mockups/terms.html`, and `mockups/privacy.html` directly in your browser (or serve `mockups/` with a local static server).
-
-Once the Next.js + TypeScript application is scaffolded in Phase 2:
-
 ```sh
 bun install --frozen-lockfile
 bun run dev
+```
+
+To inspect the production static export locally:
+
+```sh
+bun run check
+bun run serve:out
 ```
 
 Configure your Git name and email before committing. Commit signing is optional; contributors do not need a GPG or SSH signing key to participate.
@@ -54,8 +57,8 @@ Read [DESIGN.md](DESIGN.md) and [PRODUCT.md](PRODUCT.md) before changing UI or c
 
 ## Checks before opening a PR
 
+- Run `bun run check` (`tsc --noEmit` + static export build) and `bun run test:browser` (Playwright Chrome suite against `out/`).
 - Check desktop (`1440px`) and mobile (`320px` and `390px`) layouts for overflow and readable contrast.
 - Verify keyboard tab order, visible focus outlines, and `prefers-reduced-motion: reduce`.
-- Run `impeccable detect` on modified UI files and fix real findings.
+- Run `impeccable detect` against the built static server (`bun run serve:out`) and fix real findings.
 - Run `git diff --check` to catch whitespace errors.
-- Once Phase 2 Next.js is scaffolded, run `bun run check` and browser tests before pushing.

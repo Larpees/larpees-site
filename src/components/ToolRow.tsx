@@ -3,11 +3,21 @@ import { ToolIcon } from "./ToolIcon";
 
 interface ToolRowProps {
   tool: LarpeesTool;
+  isClone?: boolean;
 }
 
-export function ToolRow({ tool }: ToolRowProps) {
+export function ToolRow({ tool, isClone = false }: ToolRowProps) {
+  const linkTabIndex = isClone ? -1 : undefined;
+
   return (
-    <li className="tool-row" data-cat={tool.category} data-name={tool.name}>
+    <li
+      className="tool-row"
+      data-cat={tool.category}
+      data-name={tool.name}
+      data-slug={tool.slug}
+      data-clone={isClone ? "true" : undefined}
+      aria-hidden={isClone ? true : undefined}
+    >
       <div className="tool-content">
         <div className="tool-head">
           <ToolIcon slug={tool.slug} name={tool.name} />
@@ -24,6 +34,7 @@ export function ToolRow({ tool }: ToolRowProps) {
           href={tool.repoUrl}
           target="_blank"
           rel="noopener noreferrer"
+          tabIndex={linkTabIndex}
         >
           Source
         </a>
@@ -32,6 +43,7 @@ export function ToolRow({ tool }: ToolRowProps) {
           href={tool.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
+          tabIndex={linkTabIndex}
         >
           Open {tool.name}
         </a>

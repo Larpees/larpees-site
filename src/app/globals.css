@@ -590,7 +590,7 @@ h1 {
 }
 
 .search-input {
-  width: 240px;
+  width: 224px;
   max-width: 100%;
   min-height: 44px;
   padding: 0 14px;
@@ -621,9 +621,57 @@ h1 {
   outline-offset: 3px;
 }
 
+/* Borderless recessed tactile view switcher (Carousel / List) */
+.view-switch {
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 12px;
+  background: #0b0b0e;
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.92),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.view-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    color 150ms ease-out,
+    background-color 150ms ease-out,
+    box-shadow 150ms ease-out,
+    transform 150ms ease-out;
+}
+
+.view-btn:hover {
+  color: var(--ink);
+}
+
+.view-btn:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+.view-btn[aria-pressed="true"] {
+  color: #ffffff;
+  font-weight: 600;
+  background: linear-gradient(180deg, #272730 0%, #16161c 100%);
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65);
+}
+
 /* Shared semantic tool list: individual borderless machined-obsidian containers */
 .tool-list {
   list-style: none;
+  position: relative;
 }
 
 .tool-row {
@@ -647,6 +695,139 @@ h1 {
     0 8px 22px rgba(0, 0, 0, 0.62),
     inset 0 1px 0 rgba(255, 255, 255, 0.22),
     inset 0 -1.5px 0 rgba(0, 0, 0, 0.85);
+}
+
+/* Carousel view: center frontline spotlight with flanking cards in an infinite track */
+.carousel-viewport {
+  position: relative;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+@media (min-width: 760px) {
+  .carousel-viewport.is-carousel.is-loop {
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000000 10%,
+      #000000 90%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000000 10%,
+      #000000 90%,
+      transparent 100%
+    );
+  }
+}
+
+.tool-list.view-carousel {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 22px 6px 38px;
+  margin: -18px -6px -14px;
+}
+
+.tool-list.view-carousel.is-snapping {
+  scroll-snap-type: x mandatory;
+}
+
+.tool-list.view-carousel.is-single {
+  justify-content: center;
+}
+
+.tool-list.view-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.tool-list.view-carousel .tool-row {
+  flex: 0 0 392px;
+  min-height: 392px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 32px;
+  opacity: 0.46;
+  transform: scale(0.91);
+  transition:
+    transform 350ms var(--ease-out),
+    opacity 350ms ease-out,
+    box-shadow 350ms var(--ease-out),
+    background-color 150ms ease-out;
+}
+
+.tool-list.view-carousel .tool-row:not(.is-center) {
+  cursor: pointer;
+}
+
+.tool-list.view-carousel .tool-row:not(.is-center):hover {
+  opacity: 0.72;
+}
+
+.tool-list.view-carousel .tool-row.is-center {
+  opacity: 1;
+  transform: scale(1);
+  background: linear-gradient(180deg, #191920 0%, #0e0e13 42%, #0a0a0e 100%);
+  box-shadow:
+    0 32px 84px rgba(0, 0, 0, 0.92),
+    0 10px 28px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1.5px 0 rgba(0, 0, 0, 0.9);
+  z-index: 2;
+}
+
+.tool-list.view-carousel .tool-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.tool-list.view-carousel .tile-row {
+  width: 74px;
+  height: 74px;
+  margin-top: 0;
+}
+
+.tool-list.view-carousel .tool-info h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.tool-list.view-carousel .tool-info p {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--body);
+}
+
+.tool-list.view-carousel .tool-meta {
+  margin-top: 10px;
+  font-size: 13.5px;
+  color: var(--quiet);
+}
+
+.tool-list.view-carousel .tool-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.tool-list.view-carousel .tool-actions .btn-primary {
+  flex: 1;
 }
 
 .tool-list.view-list {
@@ -721,6 +902,58 @@ h1 {
   text-align: center;
   color: var(--muted);
   font-size: 15px;
+}
+
+/* Carousel footer controls directly below the cards */
+.carousel-controls {
+  padding: 18px 2px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.carousel-controls[hidden] {
+  display: none;
+}
+
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot-bar {
+  display: block;
+  height: 4px;
+  width: 14px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.24);
+  transition:
+    width 300ms var(--ease-out),
+    background-color 200ms ease-out;
+}
+
+.dot-btn[aria-current="true"] .dot-bar {
+  width: 30px;
+  background: #ffffff;
+}
+
+.carousel-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 /* Etched light groove separator */
@@ -1003,11 +1236,34 @@ footer {
 
   .search-input {
     flex: 1 1 160px;
-    width: 100%;
+    width: auto;
   }
 
   .tool-row {
     border-radius: 20px;
+  }
+
+  .tool-list.view-carousel {
+    gap: 16px;
+  }
+
+  .tool-list.view-carousel .tool-row {
+    flex: 0 0 min(320px, calc(100vw - 56px));
+    min-height: 332px;
+    padding: 24px;
+  }
+
+  .tool-list.view-carousel .tile-row {
+    width: 64px;
+    height: 64px;
+  }
+
+  .tool-list.view-carousel .tool-info h2 {
+    font-size: 23px;
+  }
+
+  .tool-list.view-carousel .tool-info p {
+    font-size: 14.5px;
   }
 
   .tool-list.view-list .tool-row {
@@ -1040,6 +1296,10 @@ footer {
     flex: 1 1 160px;
   }
 
+  .carousel-controls {
+    padding: 14px 0 0;
+  }
+
   .principles {
     padding: 52px 0;
     grid-template-columns: 1fr;
@@ -1070,6 +1330,16 @@ footer {
     align-items: stretch;
   }
 
+  .view-switch {
+    width: 100%;
+  }
+
+  .tool-list.view-carousel .tool-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
   .tool-list.view-list .tool-content {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -1092,7 +1362,8 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .tool-list.view-carousel {
     scroll-behavior: auto;
   }
 
@@ -1122,6 +1393,8 @@ footer {
   .footer-col a,
   .notice-section a,
   .notice-nav a,
+  .view-btn,
+  .dot-bar,
   .icon-tile,
   .icon-tile::before,
   .loc-gear,
@@ -1132,6 +1405,8 @@ footer {
   }
 
   .btn:not(:disabled):active,
+  .view-btn:not(:disabled):active,
+  .tool-list.view-carousel .tool-row,
   .tile-hero:hover,
   .tool-row:hover .icon-tile,
   .tool-row:focus-within .icon-tile,
