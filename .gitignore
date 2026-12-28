@@ -1,0 +1,23 @@
+# Dependencies and build outputs
+node_modules/
+.next/
+out/
+dist/
+.cache/
+
+# Test and local verification artifacts
+test-results/
+playwright-report/
+.scratch/
+
+# Local Impeccable runtime files (keep PRODUCT.md, DESIGN.md, and durable config tracked)
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/build/
+
+# Environment and OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
