@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "projectId": "49c1e092-c808-4111-b062-10da04c14e2a",
+  "checksApproved": true,
+  "signingRequired": false,
+  "protectedPaths": [
+    ".anth-project.json",
+    "package.json",
+    "bun.lock",
+    "playwright.config.ts",
+    "scripts/serve-out.mjs",
+    "tests/hub.spec.ts"
+  ],
+  "checks": [
+    {
+      "id": "typecheck",
+      "command": "bun",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "cwd": ".",
+      "timeoutMs": 120000,
+      "required": true
+    },
+    {
+      "id": "build",
+      "command": "bun",
+      "args": [
+        "run",
+        "build"
+      ],
+      "cwd": ".",
+      "timeoutMs": 120000,
+      "required": true
+    },
+    {
+      "id": "check",
+      "command": "bun",
+      "args": [
+        "run",
+        "check"
+      ],
+      "cwd": ".",
+      "timeoutMs": 180000,
+      "required": true
+    },
+    {
+      "id": "test-browser",
+      "command": "bun",
+      "args": [
+        "run",
+        "test:browser"
+      ],
+      "cwd": ".",
+      "timeoutMs": 180000,
+      "required": true
+    }
+  ]
+}

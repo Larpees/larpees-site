@@ -8,7 +8,7 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:4178",
     browserName: "chromium",
-    channel: process.env.PLAYWRIGHT_CHANNEL || "chromium",
+    channel: process.env.PLAYWRIGHT_CHANNEL || "chrome",
   },
   webServer: {
     command: "bun scripts/serve-out.mjs",
