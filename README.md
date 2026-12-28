@@ -2,7 +2,7 @@
 
 The open-source corner for class projects, useful tools, and ideas that made it out of our group chat.
 
-Larpees Central Hub is the landing page and directory for published Larpees web tools. It is built with Next.js, React, TypeScript, and Bun as a static export ready for GitHub Pages.
+Larpees Central Hub is the landing page and directory for published Larpees web tools. It is built with Next.js, React, TypeScript, and Bun as a static export for GitHub Pages (`https://larpees.github.io/larpees-site/`).
 
 ## Published tools
 

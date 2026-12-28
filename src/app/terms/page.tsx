@@ -75,7 +75,9 @@ export default function TermsPage() {
           <p>
             This site&apos;s source code is published under the MIT license. The
             self-hosted Onest typeface is distributed under the{" "}
-            <a href="/fonts/onest-OFL.txt">SIL Open Font License 1.1</a>. Check
+            <a href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/fonts/onest-OFL.txt`}>
+              SIL Open Font License 1.1
+            </a>. Check
             each linked repository for its own license terms before reusing
             code, maps, or written guides.
           </p>

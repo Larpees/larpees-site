@@ -3,7 +3,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/onest-latin.woff2") format("woff2");
+  src: url("../assets/onest-latin.woff2") format("woff2");
 }
 
 *,
@@ -131,7 +131,7 @@ input {
   height: 820px;
   background:
     linear-gradient(180deg, rgba(5, 5, 6, 0.2) 0%, rgba(5, 5, 6, 0.44) 56%, #050506 96%),
-    url("/images/hero-bg.jpg") center top / cover no-repeat;
+    url("../assets/hero-bg.jpg") center top / cover no-repeat;
   pointer-events: none;
   z-index: 0;
 }
