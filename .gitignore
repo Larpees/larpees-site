@@ -4,6 +4,8 @@ node_modules/
 out/
 dist/
 .cache/
+next-env.d.ts
+*.tsbuildinfo
 
 # Test and local verification artifacts
 test-results/

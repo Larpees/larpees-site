@@ -18,7 +18,6 @@ larpees.github.io/
 ├── LICENSE                    # MIT license
 ├── .github/
 │   └── pull_request_template.md
-├── mockups/                   # Phase 1 HTML/CSS prototypes (hub, terms, privacy)
 ├── next.config.ts             # output: "export", images: { unoptimized: true }
 ├── package.json               # Bun scripts (dev, build, check, test:browser)
 ├── tsconfig.json              # strict: true, path aliases (@/*)
@@ -87,9 +86,8 @@ export interface LarpeesTool {
 - **Motion and reduced motion:** GPU-composited transitions (`transform`, `opacity`, `filter`, `background-color`, `box-shadow`), `0.96` tactile press scale (`150ms ease-out`), gliding tab indicator (`350ms cubic-bezier(0.2, 0, 0, 1)`), and top progressive blur-gradient scroll veil, all gated cleanly by `prefers-reduced-motion: reduce`.
 - **Responsive reflow:** Compact floating header (`Larpees` left, `Tools` + `GitHub` right), `44px` minimum touch targets, stacked tool rows, and zero horizontal overflow down to `320px`.
 
-## 5. Quality, CI, and Anth Verification
+## 5. Quality and Verification
 - `bun run check`: `tsc --noEmit` + `next build` (static export validation).
-- Playwright browser checks: `320px`, `390px`, `768px`, and `1440px` layouts, zero horizontal overflow, keyboard focus navigation, filter behavior, legal route links, and reduced-motion verification.
+- Playwright browser checks: `320px` and `1440px` layouts, zero horizontal overflow, keyboard focus navigation, deliberate-scroll carousel centering, filter behavior, legal route links, and reduced-motion verification.
 - `impeccable detect` against the built static pages.
-- Once Phase 2 scripts exist, run `bun anth.mjs init --project . --dry-run` from the Anth checkout to generate and review `.anth-project.json`.
-- `.github/workflows/pages.yml` builds `out/` with Bun and deploys to GitHub Pages on merge to `main`.
+- `.github/workflows/pages.yml` builds `out/` with Bun and deploys to GitHub Pages when published.

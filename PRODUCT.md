@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Phase 1 HTML/CSS prototype (`mockups/`), transitioning in Phase 2 to Next.js + React + TypeScript with Bun (static export to `out/` for GitHub Pages at `https://larpees.github.io/`).
+Next.js + React + TypeScript with Bun (static export to `out/` for GitHub Pages at `https://larpees.github.io/`).
 
 ## Users
 
@@ -36,7 +36,7 @@ Visitors open the hub on mobile phones on the go and on desktop browsers while s
 - **Legal pages:** Provide dedicated **Terms of use** and **Privacy notice** pages linked from the footer, following Localiento's plain, transparent structure (GitHub Pages IP logging links, independent/unaffiliated status, `jeraldabihaypascual@gmail.com` contact with Gmail disclosure, and Philippines National Privacy Commission right-to-be-informed link).
 - **Self-hosted assets:** Serve `Onest` (`woff2` + SIL OFL license) and all icons locally so zero visitor requests go to external font CDNs.
 - **Technical constraints:** Fast static delivery with smooth, lightweight CSS motion and progressive blur-gradient scroll veils; zero fake metrics, unverified usage counts, or invented testimonials.
-- **Repository & Anth setup:** Git repo initialized on `main` with PR-based workflow, Conventional Commits, optional commit signing (`big: no`), and Anth controller initialization deferred until Phase 2 Next.js check scripts exist.
+- **Repository workflow:** Git repo on `main` with PR-based workflow, Conventional Commits, and optional commit signing (`big: no`).
 
 ## Brand Commitments
 
