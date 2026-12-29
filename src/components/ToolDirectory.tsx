@@ -150,6 +150,7 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
   const snapRafRef = useRef<number | null>(null);
   const setWidthRef = useRef(0);
   const lastDriftLeftRef = useRef(0);
+  const driftFloatRef = useRef(0);
   const driftReadyRef = useRef(false);
 
   const settleTimerRef = useRef<number | null>(null);
@@ -216,8 +217,10 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
 
     if (list.scrollLeft < minAnchor) {
       list.scrollLeft += setWidth;
+      driftFloatRef.current += setWidth;
     } else if (list.scrollLeft > maxAnchor) {
       list.scrollLeft -= setWidth;
+      driftFloatRef.current -= setWidth;
     }
   }, []);
 
@@ -277,6 +280,7 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
     normalizeLoop(list);
     updateCenterFocus(list);
     lastDriftLeftRef.current = list.scrollLeft;
+    driftFloatRef.current = list.scrollLeft;
   }, [cancelSnapAnimation, normalizeLoop, updateCenterFocus]);
 
   const scrollToOffset = useCallback(
@@ -342,6 +346,7 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
     if (Math.abs(list.scrollLeft - target) <= 1) {
       updateCenterFocus(list);
       lastDriftLeftRef.current = list.scrollLeft;
+      driftFloatRef.current = list.scrollLeft;
       return;
     }
 
@@ -435,6 +440,7 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
     if (targetCard) {
       list.scrollLeft = centerOffsetFor(list, targetCard);
       lastDriftLeftRef.current = list.scrollLeft;
+      driftFloatRef.current = list.scrollLeft;
     }
     updateCenterFocus(list);
   }, [measureSetWidth, updateCenterFocus]);
@@ -536,6 +542,7 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
     if (firstOriginal) {
       list.scrollLeft = centerOffsetFor(list, firstOriginal);
       lastDriftLeftRef.current = list.scrollLeft;
+      driftFloatRef.current = list.scrollLeft;
     }
     updateCenterFocus(list);
   }, [activeView, filteredTools, measureSetWidth, updateCenterFocus]);
@@ -678,16 +685,24 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
       const list = listRef.current;
       if (list && activeViewRef.current === "carousel") {
         if (isDriftActiveNow()) {
-          list.scrollLeft += DRIFT_PX_PER_FRAME;
-          normalizeLoop(list);
-          lastDriftLeftRef.current = list.scrollLeft;
-          updateCenterFocus(list);
+          if (Math.abs(driftFloatRef.current - list.scrollLeft) > 2) {
+            driftFloatRef.current = list.scrollLeft;
+          }
+          driftFloatRef.current += DRIFT_PX_PER_FRAME;
+          const nextInt = Math.floor(driftFloatRef.current);
+          if (nextInt !== Math.floor(list.scrollLeft)) {
+            list.scrollLeft = nextInt;
+            normalizeLoop(list);
+            lastDriftLeftRef.current = list.scrollLeft;
+            updateCenterFocus(list);
+          }
         } else if (
           !isProgrammaticRef.current &&
           !isTouchingRef.current &&
           Math.abs(list.scrollLeft - lastDriftLeftRef.current) > 2
         ) {
           lastDriftLeftRef.current = list.scrollLeft;
+          driftFloatRef.current = list.scrollLeft;
           normalizeLoop(list);
           updateCenterFocus(list);
           clearTimer(settleTimerRef);
@@ -725,6 +740,7 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
         if (Math.abs(list.scrollLeft - target) > 0.5) {
           list.scrollLeft = target;
           lastDriftLeftRef.current = target;
+          driftFloatRef.current = target;
           updateCenterFocus(list);
         }
       }
@@ -889,7 +905,7 @@ export function ToolDirectory({ tools }: ToolDirectoryProps) {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "(function(){var l=document.getElementById('tool-list');if(!l||!l.classList.contains('view-carousel'))return;var c=l.querySelector('.tool-row:not([data-clone=\"true\"])');if(!c)return;l.scrollLeft=c.offsetLeft-(l.clientWidth-c.offsetWidth)/2;c.classList.add('is-center');})();",
+            "(function(){var l=document.getElementById('tool-list');if(!l||!l.classList.contains('view-carousel'))return;var c=l.querySelector('.tool-row:not([data-clone=\"true\"])');if(!c)return;l.scrollLeft=c.offsetLeft-(l.clientWidth-c.offsetWidth)/2;})();",
         }}
       />
 
