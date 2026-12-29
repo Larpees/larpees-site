@@ -1330,6 +1330,12 @@ footer {
     align-items: stretch;
   }
 
+  .search-input {
+    flex: 0 0 auto;
+    width: 100%;
+    height: 44px;
+  }
+
   .view-switch {
     width: 100%;
   }
